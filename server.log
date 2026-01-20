@@ -1,0 +1,10 @@
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /css/components.css HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /js/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /js/components/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /js/router.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /js/config.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /js/components/platformSwitcher.js HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jan/2026 01:12:16] "GET /js/pages/home.js HTTP/1.1" 200 -

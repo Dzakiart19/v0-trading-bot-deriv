@@ -1,0 +1,54 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #141414;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+#app-container {
+    padding: 0 2rem;
+}
+
+.hero-section {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: linear-gradient(to bottom, rgba(20, 20, 20, 0.5), rgba(20, 20, 20, 1)), url('https://placehold.co/1200x600/000000/FFFFFF?text=Hero+Image');
+    background-size: cover;
+    background-position: center;
+}
+
+.drama-row {
+    margin-bottom: 2rem;
+}
+
+.drama-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.drama-card {
+    background-color: #1a1a1a;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.drama-card img {
+    width: 100%;
+    height: auto;
+}
+
+.drama-card-info {
+    padding: 1rem;
+}
+
+.drama-card-info h3 {
+    margin: 0;
+    font-size: 1rem;
+}
