@@ -6,6 +6,39 @@ Complete integration of all components
 import os
 import sys
 
+def _fix_websocket_client():
+    """
+    Ensure websocket-client's __init__.py is present.
+    The conflicting 'websocket' package (v0.2.1) can delete it when uninstalled,
+    leaving the websocket/ directory as a namespace package without WebSocketApp.
+    """
+    import site
+    for sp in site.getsitepackages() + [site.getusersitepackages()]:
+        init_path = os.path.join(sp, "websocket", "__init__.py")
+        ws_dir = os.path.join(sp, "websocket")
+        if os.path.isdir(ws_dir) and not os.path.exists(init_path):
+            try:
+                content = '''\
+from ._abnf import *  # noqa: F401,F403
+from ._app import (  # noqa: F401
+    WebSocketApp as WebSocketApp,
+    set_reconnect as set_reconnect,
+)
+from ._core import *  # noqa: F401,F403
+from ._exceptions import *  # noqa: F401,F403
+from ._logging import *  # noqa: F401,F403
+from ._socket import *  # noqa: F401,F403
+
+__version__ = "1.9.0"
+'''
+                with open(init_path, "w") as f:
+                    f.write(content)
+                print(f"[STARTUP] Restored websocket-client __init__.py at {init_path}")
+            except Exception as e:
+                print(f"[STARTUP] Warning: could not restore websocket __init__.py: {e}")
+
+_fix_websocket_client()
+
 # CRITICAL: Clear session files BEFORE importing any modules that use singletons
 # This prevents loading stale session data into memory
 def _early_cleanup():
