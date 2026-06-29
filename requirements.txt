@@ -23,5 +23,4 @@ python-dotenv
 python-telegram-bot[all]
 telegram
 uvicorn
-websocket
 websocket-client
