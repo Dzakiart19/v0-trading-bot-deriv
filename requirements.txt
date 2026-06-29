@@ -15,3 +15,13 @@ python-dotenv>=1.0.0
 # Security
 cryptography>=41.0.0
 pydantic>=2.0.0
+cryptography
+fastapi
+httpx
+pydantic
+python-dotenv
+python-telegram-bot[all]
+telegram
+uvicorn
+websocket
+websocket-client
